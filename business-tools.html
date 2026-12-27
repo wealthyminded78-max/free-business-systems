@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Business Systems • Wealthy Minded</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1016;color:#f9f6ed;font:17px/1.5 system-ui;margin:0}main{max-width:960px;padding:5vw 5vw 60px;margin:auto}b,a,h2,output{color:#f2cf87}b{letter-spacing:.17em;font-size:.8rem}h1{font:normal clamp(2.4rem,6vw,4rem)/1.08 Georgia;margin:.35em 0}h2{font-size:1.45rem;margin:0}section{padding:clamp(16px,4vw,30px);margin:24px 0;background:#131d27;border:1px solid #43505b;border-radius:18px}form{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}label{display:grid;align-content:end;gap:6px}input[aria-invalid=true]{border:2px solid #ffa098}input,button{background:#090f15;color:white;font:inherit;border:1px solid #8794a0;border-radius:8px;padding:10px;width:100%}button{cursor:pointer;width:auto;font-weight:600}output{display:block;overflow-wrap:anywhere;border-top:1px solid #43505b;padding:18px 0;margin-top:22px;font-size:1.15rem;font-weight:650}.row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}a{padding:10px 0}:focus-visible{outline:3px solid #94e4ff;outline-offset:3px}p{color:#d7dfe7}
+</style>
+<main><b>WEALTHY MINDED</b><h1>Free Business Systems</h1>
+<p>Three decisions for the week ahead. Change an example to see the estimate. Your entries stay on this device.</p>
+<div id="tools"></div>
+<p>Use these estimates for planning. Include all relevant costs and check your assumptions before quoting a price.</p></main>
+<script>
+const usd = n => n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const cents = n => Math.round(n * 100);
+function tool(title,slug,help,fields,compute){
+ const box=document.createElement('section');
+ box.innerHTML='<h2>'+title+'</h2><p>'+help+'</p><form></form><output aria-live="polite"></output><div class="row"><button type="button">Reset example</button><a href="https://wealthyminded.co/tools/'+slug+'">Open online version</a></div>';
+ document.getElementById('tools').append(box);
+ const form=box.querySelector('form'), result=box.querySelector('output');
+ for (const [name,value,step=0.01,min=0] of fields){
+  const label=document.createElement('label');
+  label.textContent=name;
+  const x=document.createElement('input');
+  Object.assign(x,{type:'number',step,min,max:1000000,required:true,defaultValue:value,inputMode:step===1?'numeric':'decimal'});
+  label.append(x); form.append(label);
+ }
+ function update(){
+  const inputs=Array.from(form.elements);
+  result.textContent=inputs.every(x=>x.validity.valid)?compute(...inputs.map(x=>x.valueAsNumber)):'Check the highlighted fields. Enter values within range, using whole numbers for minutes and posts.';
+  inputs.forEach(x=>x.setAttribute('aria-invalid',String(!x.validity.valid)));
+ }
+ form.oninput=update; form.onsubmit=e=>e.preventDefault();
+ box.querySelector('button').onclick=()=>{form.reset();update()};update();
+}
+tool('01 · Break-even sales','break-even','Include fees and fulfillment in the cost per sale. Round sales targets up to whole units.',[
+ ['Fixed costs per month ($)',300],['Price per sale ($)',25],['Cost per sale ($)',10],['Monthly profit goal ($)',600]
+],(fixed,price,cost,goal)=>{
+ const margin=cents(price)-cents(cost);
+ if(margin<=0)return 'Each sale leaves zero or less for fixed costs. Review the price and unit cost.';
+ const units=Math.ceil((cents(fixed)+cents(goal))/margin);
+ return usd(margin/100)+' left per sale · '+Math.ceil(cents(fixed)/margin)+' sales to break even · '+units+' sales for the goal ('+usd(units*price)+' revenue)';
+});
+tool('02 · Weekly content plan','content-planner','Reserve setup time once. Count editing and publishing for every post.',[
+ ['Available minutes',180,1],['Setup minutes',30,1],['Creation minutes per post',35,1],['Review minutes per post',15,1],['Target posts',4,1,1]
+],(time,prep,make,review,count)=>{
+ const per=make+review,required=prep+per*count;
+ if(!per)return 'Enter creation or review time above zero.';
+ return Math.floor(Math.max(0,time-prep)/per)+' posts fit · '+required+' minutes for '+count+' posts · '+Math.abs(required-time)+(time>=required?' minutes spare':' more minutes needed');
+});
+tool('03 · Freelance pricing','freelance-pricing','Use only hours you can bill. Include nonbillable admin time when estimating how much of the month is available.',[
+ ['Monthly pay goal before tax ($)',3200],['Monthly overhead ($)',400],['Billable hours per month',80,0.01,0.01],['Project hours',6,0.01,0.01],['Direct project costs ($)',20]
+],(pay,overhead,hours,project,cost)=>{
+ const rate=Math.ceil((cents(pay)+cents(overhead))*100/cents(hours));
+ return usd(rate/100)+' per billable hour · '+usd((Math.ceil(rate*cents(project)/100)+cents(cost))/100)+' project estimate including direct costs';
+});
+</script></html>
