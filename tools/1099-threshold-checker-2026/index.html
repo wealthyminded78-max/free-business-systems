@@ -1,0 +1,1359 @@
+<!doctype html>
+<!--
+  Wealthy Minded — 2026 1099 Threshold & E-File Checker (Filed Early 2027)
+  Website: https://wealthyminded.co | Contact: info@wealthyminded.co
+  Provenance: Original Wealthy Minded utility developed with AI assistance.
+  Disclaimer: Informational operations tool only — not tax, accounting, or legal advice.
+  Offline Guarantee: Zero external dependencies, zero CDNs, zero tracking, zero network requests.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>2026 1099 Threshold Checker • Wealthy Minded</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #121821;
+      --surface-alt: #0d1219;
+      --border: #2c3846;
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --gold: #d4af37;
+      --gold-soft: #f2cf87;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--gold-soft); text-underline-offset: 3px; }
+    a:hover { color: var(--text); }
+
+    :focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: clamp(18px, 4vw, 36px) clamp(14px, 3.5vw, 28px) 64px;
+    }
+
+    header.hero {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--emerald);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 8px 0 10px;
+      font: 700 clamp(1.9rem, 5vw, 2.9rem)/1.12 Georgia, "Times New Roman", serif;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .disclaimer {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--border-gold);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .disclaimer strong { color: var(--gold-soft); }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(16px, 3vw, 26px);
+      margin: 20px 0;
+    }
+
+    section.card h2 {
+      margin: 0 0 6px;
+      font-size: 1.28rem;
+      color: var(--gold-soft);
+    }
+
+    section.card p.lead {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    }
+
+    label.field {
+      display: grid;
+      gap: 6px;
+      align-content: start;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    label.check-field {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    label.check-field input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-height: 20px;
+      margin: 2px 0 0;
+      flex: 0 0 auto;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    input, select, button {
+      font: inherit;
+      border-radius: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid #445364;
+      padding: 10px 12px;
+      min-height: 44px;
+    }
+
+    input[aria-invalid="true"], select[aria-invalid="true"] {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 1px var(--danger);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      background: #1b2532;
+      color: var(--text);
+      font-weight: 700;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover { background: #243142; border-color: var(--gold); }
+
+    button.primary {
+      background: var(--gold);
+      color: #0a0a0a;
+      border-color: var(--gold);
+    }
+
+    button.primary:hover { background: var(--gold-soft); }
+
+    button.ghost {
+      background: transparent;
+      color: var(--muted);
+    }
+
+    button.sm {
+      min-height: 34px;
+      padding: 4px 10px;
+      font-size: 0.84rem;
+    }
+
+    .result-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 6px;
+    }
+
+    .result-box.status-triggered {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.10);
+    }
+
+    .result-box.status-clear {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--emerald-bg);
+    }
+
+    .result-box.status-error {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-gold { background: rgba(212, 175, 55, 0.22); color: var(--gold-soft); border: 1px solid var(--border-gold); }
+    .badge-emerald { background: var(--emerald-bg); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .badge-warn { background: var(--warn-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge-danger { background: var(--danger-bg); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.5); }
+
+    .result-headline {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .result-meta {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      margin-bottom: 16px;
+    }
+
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      margin-top: 4px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+    }
+
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--gold-soft);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    details.subpanel {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+    }
+
+    details.subpanel summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    details.subpanel[open] summary { margin-bottom: 12px; }
+
+    .empty-state {
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Wealthy Minded • Free Business Systems</div>
+      <h1>2026 1099 Threshold &amp; E-File Checker</h1>
+      <p class="subtitle">
+        Check federal 2026 payment thresholds (filed early 2027) for Forms 1099-NEC, 1099-MISC, and 1099-K,
+        track the 10+ combined e-file mandate, and estimate 2027 late-filing penalty exposure. Runs 100% locally in your browser.
+      </p>
+      <div class="disclaimer" role="note">
+        <strong>Informational ops tool only — not tax, accounting, or legal advice.</strong>
+        Verify entity exemptions (e.g., W-9 corporate/card-payment rules), state filing rules, and current IRS instructions with a qualified CPA before filing.
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Form 1099-NEC & 1099-MISC Single-Payee Checker -->
+      <section class="card" aria-labelledby="sec-nec-misc">
+        <h2 id="sec-nec-misc">01 · Check a 2026 Vendor / Payee (1099-NEC &amp; 1099-MISC)</h2>
+        <p class="lead">
+          Select the payment box and enter total 2026 reportable payments to one payee. Add triggered or tracked payees to your combined 2026 batch below.
+        </p>
+
+        <form id="payee-form" novalidate>
+          <div class="grid">
+            <label class="field">
+              Payee label (optional, stays on device)
+              <input id="payee-name" type="text" maxlength="80" placeholder="e.g., Video Editor LLC">
+            </label>
+
+            <label class="field">
+              2026 Payment Category / Form Box
+              <select id="payee-category">
+                <option value="nec_box1a">1099-NEC Box 1a — Nonemployee comp &amp; attorney service fees ($2,000)</option>
+                <option value="misc_box1">1099-MISC Box 1 — Rents ($2,000)</option>
+                <option value="misc_box3">1099-MISC Box 3 — Prizes, awards &amp; other income ($2,000)</option>
+                <option value="misc_box2">1099-MISC Box 2 — Royalties ($10)</option>
+                <option value="misc_box8">1099-MISC Box 8 — Substitute payments ($10)</option>
+                <option value="misc_box10">1099-MISC Box 10 — Gross proceeds paid to an attorney ($600)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              Total 2026 Payments ($)
+              <input id="payee-amount" type="number" inputmode="decimal" step="0.01" min="0" max="100000000" value="2400" required>
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btn-add-payee" class="primary">Add to 2026 Batch Ledger</button>
+            <button type="button" id="btn-reset-payee" class="ghost">Reset example</button>
+          </div>
+
+          <output id="payee-output" class="result-box" aria-live="polite"></output>
+        </form>
+      </section>
+
+      <!-- 2. Form 1099-K Checker with Optional State Override & TPSO Filer Flag -->
+      <section class="card" aria-labelledby="sec-1099k">
+        <h2 id="sec-1099k">02 · Form 1099-K Federal Threshold &amp; Optional State Override</h2>
+        <p class="lead">
+          Federal 2026 1099-K reporting triggers only when gross payments are strictly <strong>&gt;$20,000 AND &gt;200 transactions</strong>.
+          Add an optional state threshold override if your state applies lower reporting limits.
+        </p>
+
+        <form id="k-form" novalidate>
+          <div class="grid">
+            <label class="field">
+              Platform / Account label (optional)
+              <input id="k-label" type="text" maxlength="80" placeholder="e.g., Stripe / Ko-fi / Gumroad">
+            </label>
+
+            <label class="field">
+              2026 Gross Payment Volume ($)
+              <input id="k-gross" type="number" inputmode="decimal" step="0.01" min="0" max="1000000000" value="21500" required>
+            </label>
+
+            <label class="field">
+              2026 Transaction Count
+              <input id="k-tx" type="number" inputmode="numeric" step="1" min="0" max="100000000" value="205" required>
+            </label>
+          </div>
+
+          <details class="subpanel">
+            <summary>Optional State 1099-K Override (user-entered)</summary>
+            <div class="grid">
+              <label class="field">
+                State label (optional)
+                <input id="k-state-name" type="text" maxlength="40" placeholder="e.g., MA, VT, VA, MD">
+              </label>
+              <label class="field">
+                State Dollar Threshold ($)
+                <input id="k-state-dollars" type="number" inputmode="decimal" step="0.01" min="0" max="100000000" placeholder="e.g., 600">
+              </label>
+              <label class="field">
+                State Min Transactions (optional, 0 = none)
+                <input id="k-state-tx" type="number" inputmode="numeric" step="1" min="0" max="10000000" placeholder="0">
+              </label>
+              <label class="field">
+                State Override Note (optional)
+                <input id="k-state-note" type="text" maxlength="120" placeholder="e.g., State requires filing at $600 regardless of tx count">
+              </label>
+            </div>
+          </details>
+
+          <label class="check-field">
+            <input id="k-is-tpso" type="checkbox">
+            <span>
+              <strong>I am a TPSO/platform filing this 1099-K myself — count toward my 10+ e-file total</strong>
+              <br>
+              <span class="result-meta">Leave unchecked if you are a seller/creator checking your own Stripe, Gumroad, or Ko-fi payout account (the platform files it, not you).</span>
+            </span>
+          </label>
+
+          <div class="btn-row">
+            <button type="button" id="btn-add-k" class="primary">Add 1099-K Check to Batch</button>
+            <button type="button" id="btn-reset-k" class="ghost">Reset example</button>
+          </div>
+
+          <output id="k-output" class="result-box" aria-live="polite"></output>
+        </form>
+      </section>
+
+      <!-- 3. Combined Batch & 10+ E-File Trigger -->
+      <section class="card" aria-labelledby="sec-batch">
+        <h2 id="sec-batch">03 · 2026 Combined Batch &amp; E-File Mandate (10+ Returns)</h2>
+        <p class="lead">
+          The federal e-file requirement applies when your business files <strong>10 or more combined information returns</strong> across all return types
+          you file (1099-NEC, 1099-MISC, W-2, 1099-INT, plus 1099-K only if you are the TPSO filing it).
+        </p>
+
+        <div class="grid-2" style="margin-bottom: 14px;">
+          <label class="field">
+            Additional 2026 information returns outside this table (W-2, 1099-INT/DIV, etc.)
+            <input id="other-returns" type="number" inputmode="numeric" step="1" min="0" max="1000000" value="0">
+          </label>
+          <div class="btn-row" style="align-self: end; margin-top: 0;">
+            <button type="button" id="btn-load-sample">Load sample batch</button>
+            <button type="button" id="btn-copy-summary">Copy plain-text summary</button>
+            <button type="button" id="btn-clear-batch" class="ghost">Clear batch</button>
+          </div>
+        </div>
+
+        <div id="batch-kpis" class="kpi-grid" aria-live="polite"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Payee / Account</th>
+                <th scope="col">Form &amp; Box</th>
+                <th scope="col">2026 Input</th>
+                <th scope="col">Rule Threshold</th>
+                <th scope="col">Status &amp; Deadline</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="batch-tbody"></tbody>
+          </table>
+        </div>
+        <div id="copy-status" class="result-meta" aria-live="polite" style="margin-top: 10px;"></div>
+      </section>
+
+      <!-- 4. 2027 Late Penalty Estimator -->
+      <section class="card" aria-labelledby="sec-penalties">
+        <h2 id="sec-penalties">04 · 2027 Late-Filing Penalty Tiers (Per Return &amp; Batch Exposure)</h2>
+        <p class="lead">
+          Estimated federal information-return late penalties for 2027 filings. Syncs automatically with your combined return count, or test any custom return count.
+        </p>
+
+        <div class="grid" style="margin-bottom: 14px; max-width: 420px;">
+          <label class="field">
+            Returns at risk (blank = sync with combined total)
+            <input id="penalty-count-override" type="number" inputmode="numeric" step="1" min="0" max="1000000" placeholder="Auto (synced with batch)">
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">2027 Late Tier</th>
+                <th scope="col">Filing Window</th>
+                <th scope="col">Penalty / Return</th>
+                <th scope="col">Estimated Exposure (<span id="penalty-count-label">0</span> returns)</th>
+              </tr>
+            </thead>
+            <tbody id="penalty-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Reference Rules Table -->
+      <section class="card" aria-labelledby="sec-rules">
+        <h2 id="sec-rules">05 · 2026 Federal Rules Reference (Filed Early 2027)</h2>
+        <p class="lead">Exact thresholds implemented in this offline checker.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Form / Rule</th>
+                <th scope="col">Scope</th>
+                <th scope="col">2026 Trigger</th>
+                <th scope="col">Key Ops Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Form 1099-NEC (Box 1a)</strong></td>
+                <td>Nonemployee compensation, incl. attorney fees for services</td>
+                <td>$2,000+</td>
+                <td>Recipient &amp; IRS deadline <strong>Feb 1, 2027</strong> (no automatic extension)</td>
+              </tr>
+              <tr>
+                <td><strong>Form 1099-MISC (Box 1 &amp; Box 3)</strong></td>
+                <td>Rents (Box 1); Prizes, awards &amp; other income (Box 3)</td>
+                <td>$2,000+</td>
+                <td>Applies per reportable payee for 2026 payments</td>
+              </tr>
+              <tr>
+                <td><strong>Form 1099-MISC (Box 2 &amp; Box 8)</strong></td>
+                <td>Royalties (Box 2); Substitute payments (Box 8)</td>
+                <td>$10+</td>
+                <td>Low $10 threshold catches small royalty payouts</td>
+              </tr>
+              <tr>
+                <td><strong>Form 1099-MISC (Box 10)</strong></td>
+                <td>Gross proceeds paid to an attorney</td>
+                <td>$600+</td>
+                <td>Distinct from Box 1a attorney service fees ($2,000)</td>
+              </tr>
+              <tr>
+                <td><strong>Form 1099-K</strong></td>
+                <td>Third-party settlement organizations / payment networks</td>
+                <td>&gt;$20,000 AND &gt;200 tx</td>
+                <td>Federal dual test; only counts toward e-file total if you are the TPSO filing it</td>
+              </tr>
+              <tr>
+                <td><strong>E-File Mandate</strong></td>
+                <td>Combined information returns across all return types you file</td>
+                <td>10+ combined returns</td>
+                <td>Aggregates 1099s, W-2s, and other information returns filed by your business</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        Built by <a href="https://wealthyminded.co">Wealthy Minded</a> (<a href="mailto:info@wealthyminded.co">info@wealthyminded.co</a>)
+        for independent creators and small businesses.
+      </div>
+      <div>
+        Informational operations utility only — not tax or legal advice. Developed with AI assistance; runs 100% locally with zero tracking or network requests.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       Wealthy Minded — 2026 1099 Threshold Engine (Pure, Zero-Dependency JS)
+       Uses integer cents to prevent binary floating-point boundary errors.
+       ========================================================================= */
+
+    const RULES_2026 = Object.freeze({
+      taxYear: 2026,
+      filingYear: 2027,
+      eFileThreshold: 10,
+      categories: Object.freeze({
+        nec_box1a: Object.freeze({
+          id: 'nec_box1a',
+          form: 'Form 1099-NEC',
+          box: 'Box 1a',
+          label: 'Nonemployee compensation (incl. attorney fees for services)',
+          thresholdDollars: 2000,
+          thresholdCents: 200000,
+          deadline: 'Feb 1, 2027 (recipient & IRS; no automatic extension)',
+          hardFeb1Deadline: true,
+        }),
+        misc_box1: Object.freeze({
+          id: 'misc_box1',
+          form: 'Form 1099-MISC',
+          box: 'Box 1',
+          label: 'Rents',
+          thresholdDollars: 2000,
+          thresholdCents: 200000,
+          deadline: 'Verify IRS recipient & filing dates for 2027',
+          hardFeb1Deadline: false,
+        }),
+        misc_box3: Object.freeze({
+          id: 'misc_box3',
+          form: 'Form 1099-MISC',
+          box: 'Box 3',
+          label: 'Prizes, awards & other income',
+          thresholdDollars: 2000,
+          thresholdCents: 200000,
+          deadline: 'Verify IRS recipient & filing dates for 2027',
+          hardFeb1Deadline: false,
+        }),
+        misc_box2: Object.freeze({
+          id: 'misc_box2',
+          form: 'Form 1099-MISC',
+          box: 'Box 2',
+          label: 'Royalties',
+          thresholdDollars: 10,
+          thresholdCents: 1000,
+          deadline: 'Verify IRS recipient & filing dates for 2027',
+          hardFeb1Deadline: false,
+        }),
+        misc_box8: Object.freeze({
+          id: 'misc_box8',
+          form: 'Form 1099-MISC',
+          box: 'Box 8',
+          label: 'Substitute payments in lieu of dividends or tax-exempt interest',
+          thresholdDollars: 10,
+          thresholdCents: 1000,
+          deadline: 'Verify IRS recipient & filing dates for 2027',
+          hardFeb1Deadline: false,
+        }),
+        misc_box10: Object.freeze({
+          id: 'misc_box10',
+          form: 'Form 1099-MISC',
+          box: 'Box 10',
+          label: 'Gross proceeds paid to an attorney',
+          thresholdDollars: 600,
+          thresholdCents: 60000,
+          deadline: 'Verify IRS recipient & filing dates for 2027',
+          hardFeb1Deadline: false,
+        }),
+      }),
+      form1099K: Object.freeze({
+        form: 'Form 1099-K',
+        federalGrossCentsStrictAbove: 2000000, // strictly > $20,000.00
+        federalGrossDollars: 20000,
+        federalTxStrictAbove: 200,             // strictly > 200 transactions
+      }),
+      latePenalties2027: Object.freeze([
+        Object.freeze({ id: 'tier_30d', label: 'Tier 1 — Up to 30 days late', window: '<= 30 days past deadline', rateDollars: 60 }),
+        Object.freeze({ id: 'tier_aug1', label: 'Tier 2 — 31 days through Aug 1', window: '31 days late through Aug 1, 2027', rateDollars: 130 }),
+        Object.freeze({ id: 'tier_after_aug1', label: 'Tier 3 — After Aug 1 / unfiled', window: 'After Aug 1, 2027 or never filed', rateDollars: 340 }),
+        Object.freeze({ id: 'tier_intentional', label: 'Tier 4 — Intentional disregard', window: 'Intentional disregard of filing rules', rateDollars: 690 }),
+      ]),
+    });
+
+    function toCents(amount) {
+      if (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0) {
+        return null;
+      }
+      return Math.round(amount * 100);
+    }
+
+    function formatUsdFromCents(cents) {
+      return (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+    }
+
+    function formatUsd(dollars) {
+      return dollars.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+    }
+
+    /**
+     * Evaluate a single 1099-NEC or 1099-MISC payee against 2026 federal thresholds.
+     * Triggers when payment >= category threshold (exact integer-cent comparison).
+     */
+    function evaluatePayee(categoryId, amountDollars, label) {
+      const rule = RULES_2026.categories[categoryId];
+      if (!rule) {
+        return { valid: false, error: 'Select a valid 2026 1099-NEC or 1099-MISC category.' };
+      }
+      const amountCents = toCents(amountDollars);
+      if (amountCents === null) {
+        return { valid: false, error: 'Enter a valid non-negative dollar amount.' };
+      }
+      const triggered = amountCents >= rule.thresholdCents;
+      const deltaCents = amountCents - rule.thresholdCents;
+      return {
+        valid: true,
+        kind: 'nec_misc',
+        label: (label && String(label).trim()) || rule.form + ' ' + rule.box + ' Payee',
+        categoryId: rule.id,
+        form: rule.form,
+        box: rule.box,
+        categoryLabel: rule.label,
+        amountCents,
+        thresholdCents: rule.thresholdCents,
+        triggered,
+        countsTowardEFile: triggered,
+        deltaCents,
+        deadline: rule.deadline,
+        hardFeb1Deadline: rule.hardFeb1Deadline,
+      };
+    }
+
+    /**
+     * Evaluate 2026 Form 1099-K federal rule (strictly > $20,000 AND strictly > 200 transactions)
+     * plus optional user-entered state override threshold and note.
+     * `isTpsoFiler` defaults strictly to false so sellers checking their own payout accounts
+     * do not inflate their 10+ e-file return total or late-penalty estimate.
+     */
+    function evaluate1099K(grossDollars, txCount, stateOverride, isTpsoFiler) {
+      const grossCents = toCents(grossDollars);
+      if (grossCents === null) {
+        return { valid: false, error: 'Enter a valid non-negative 2026 gross dollar amount.' };
+      }
+      if (typeof txCount !== 'number' || !Number.isInteger(txCount) || txCount < 0) {
+        return { valid: false, error: 'Enter a valid non-negative whole number for transaction count.' };
+      }
+
+      const kRule = RULES_2026.form1099K;
+      const federalDollarsMet = grossCents > kRule.federalGrossCentsStrictAbove;
+      const federalTxMet = txCount > kRule.federalTxStrictAbove;
+      const federalTriggered = federalDollarsMet && federalTxMet;
+      const tpsoFiler = Boolean(isTpsoFiler);
+
+      let stateResult = null;
+      if (stateOverride && stateOverride.enabled) {
+        const stDollarCents = toCents(stateOverride.dollarThreshold);
+        const stTxMin = stateOverride.txMin === undefined || stateOverride.txMin === null ? 0 : stateOverride.txMin;
+        if (stDollarCents === null) {
+          return { valid: false, error: 'State override dollar threshold must be a valid non-negative number.' };
+        }
+        if (typeof stTxMin !== 'number' || !Number.isInteger(stTxMin) || stTxMin < 0) {
+          return { valid: false, error: 'State override minimum transactions must be a non-negative whole number.' };
+        }
+        const stDollarsMet = grossCents >= stDollarCents;
+        const stTxMet = stTxMin === 0 ? true : txCount >= stTxMin;
+        stateResult = {
+          stateName: (stateOverride.stateName && String(stateOverride.stateName).trim()) || 'Custom State Rule',
+          dollarThresholdCents: stDollarCents,
+          txMin: stTxMin,
+          note: (stateOverride.note && String(stateOverride.note).trim()) || '',
+          triggered: stDollarsMet && stTxMet,
+        };
+      }
+
+      const triggered = federalTriggered || Boolean(stateResult && stateResult.triggered);
+      return {
+        valid: true,
+        kind: '1099k',
+        form: kRule.form,
+        box: 'Federal (> $20,000 & > 200 tx)',
+        grossCents,
+        txCount,
+        federalDollarsMet,
+        federalTxMet,
+        federalTriggered,
+        stateOverride: stateResult,
+        isTpsoFiler: tpsoFiler,
+        triggered,
+        countsTowardEFile: tpsoFiler && triggered,
+        hardFeb1Deadline: false,
+      };
+    }
+
+    /**
+     * Summarize a combined 2026 filing batch and evaluate the 10+ combined IRS e-file mandate.
+     * Excludes non-TPSO 1099-K recipient checks from the filer's return count and penalty exposure.
+     */
+    function evaluateFilingBatch(items, otherReturnsCount) {
+      const other = typeof otherReturnsCount === 'number' && Number.isInteger(otherReturnsCount) && otherReturnsCount >= 0
+        ? otherReturnsCount
+        : 0;
+      const list = Array.isArray(items) ? items : [];
+      let triggeredInBatch = 0;
+      let recipient1099KAlerts = 0;
+      let feb1HardCount = 0;
+
+      for (const item of list) {
+        if (!item || !item.triggered) continue;
+        if (item.kind === '1099k' && !item.isTpsoFiler) {
+          recipient1099KAlerts += 1;
+          continue;
+        }
+        triggeredInBatch += 1;
+        if (item.hardFeb1Deadline) {
+          feb1HardCount += 1;
+        }
+      }
+
+      const combinedTotalReturns = triggeredInBatch + other;
+      const eFileRequired = combinedTotalReturns >= RULES_2026.eFileThreshold;
+      const returnsUntilEFile = Math.max(0, RULES_2026.eFileThreshold - combinedTotalReturns);
+
+      return {
+        trackedItems: list.length,
+        triggeredInBatch,
+        recipient1099KAlerts,
+        otherReturns: other,
+        combinedTotalReturns,
+        eFileThreshold: RULES_2026.eFileThreshold,
+        eFileRequired,
+        returnsUntilEFile,
+        feb1HardCount,
+      };
+    }
+
+    /**
+     * Calculate 2027 late-filing penalty tiers ($60 / $130 / $340 / $690 per return).
+     */
+    function estimateLatePenalties(returnCount) {
+      const count = typeof returnCount === 'number' && Number.isInteger(returnCount) && returnCount >= 0 ? returnCount : 0;
+      return RULES_2026.latePenalties2027.map((tier) => ({
+        id: tier.id,
+        label: tier.label,
+        window: tier.window,
+        rateDollars: tier.rateDollars,
+        returnCount: count,
+        totalDollars: count * tier.rateDollars,
+      }));
+    }
+
+    /**
+     * Resolve effective penalty return count, honoring a valid custom override when set.
+     */
+    function resolvePenaltyReturnCount(combinedTotalReturns, overrideValue) {
+      if (typeof overrideValue === 'number' && Number.isInteger(overrideValue) && overrideValue >= 0) {
+        return { count: overrideValue, isOverride: true };
+      }
+      return { count: combinedTotalReturns, isOverride: false };
+    }
+
+    /* =========================================================================
+       DOM Controller (Runs only in a browser environment; zero DOM in Node tests)
+       ========================================================================= */
+    if (typeof document !== 'undefined') {
+      const batch = [];
+      let nextId = 1;
+
+      const el = (id) => document.getElementById(id);
+
+      function parseNumberInput(inputEl, allowEmpty) {
+        const raw = inputEl.value.trim();
+        if (raw === '') {
+          return allowEmpty ? null : NaN;
+        }
+        return Number(raw);
+      }
+
+      function renderResultBox(container, statusClass, badgeClass, badgeText, headline, metaLines) {
+        container.className = 'result-box ' + statusClass;
+        container.textContent = '';
+
+        const badge = document.createElement('span');
+        badge.className = 'badge ' + badgeClass;
+        badge.textContent = badgeText;
+        container.appendChild(badge);
+
+        const h = document.createElement('div');
+        h.className = 'result-headline';
+        h.textContent = headline;
+        container.appendChild(h);
+
+        for (const line of metaLines) {
+          if (!line) continue;
+          const m = document.createElement('div');
+          m.className = 'result-meta';
+          m.textContent = line;
+          container.appendChild(m);
+        }
+      }
+
+      function getCurrentPayeeEval() {
+        const catEl = el('payee-category');
+        const amtEl = el('payee-amount');
+        const nameEl = el('payee-name');
+        const amt = parseNumberInput(amtEl, false);
+        const res = evaluatePayee(catEl.value, amt, nameEl.value);
+        amtEl.setAttribute('aria-invalid', String(!res.valid));
+        return res;
+      }
+
+      function updatePayeePreview() {
+        const res = getCurrentPayeeEval();
+        const out = el('payee-output');
+        if (!res.valid) {
+          renderResultBox(out, 'status-error', 'badge-danger', 'Invalid Input', res.error, []);
+          return;
+        }
+        if (res.triggered) {
+          const over = formatUsdFromCents(res.deltaCents);
+          renderResultBox(
+            out,
+            'status-triggered',
+            'badge-gold',
+            'Filing Triggered',
+            res.form + ' (' + res.box + ') required at ' + formatUsdFromCents(res.amountCents),
+            [
+              '2026 Federal threshold: ' + formatUsdFromCents(res.thresholdCents) + ' (' + over + ' at/above threshold).',
+              'Deadline note: ' + res.deadline + '.',
+            ]
+          );
+        } else {
+          const remaining = formatUsdFromCents(-res.deltaCents);
+          renderResultBox(
+            out,
+            'status-clear',
+            'badge-emerald',
+            'Below Federal Threshold',
+            'No federal ' + res.form + ' (' + res.box + ') triggered at ' + formatUsdFromCents(res.amountCents),
+            [
+              '2026 Federal threshold: ' + formatUsdFromCents(res.thresholdCents) + ' (' + remaining + ' below threshold).',
+              'Note: Check backup withholding or state-specific rules if applicable.',
+            ]
+          );
+        }
+      }
+
+      function getCurrent1099KEval() {
+        const grossEl = el('k-gross');
+        const txEl = el('k-tx');
+        const stDollarsEl = el('k-state-dollars');
+        const stTxEl = el('k-state-tx');
+        const stNameEl = el('k-state-name');
+        const stNoteEl = el('k-state-note');
+        const tpsoEl = el('k-is-tpso');
+
+        const gross = parseNumberInput(grossEl, false);
+        const tx = parseNumberInput(txEl, false);
+        const hasState = stDollarsEl.value.trim() !== '';
+        const stateOverride = hasState
+          ? {
+              enabled: true,
+              stateName: stNameEl.value,
+              dollarThreshold: parseNumberInput(stDollarsEl, false),
+              txMin: stTxEl.value.trim() === '' ? 0 : parseNumberInput(stTxEl, false),
+              note: stNoteEl.value,
+            }
+          : { enabled: false };
+
+        const res = evaluate1099K(gross, tx, stateOverride, Boolean(tpsoEl.checked));
+        grossEl.setAttribute('aria-invalid', String(!res.valid && !Number.isFinite(gross)));
+        txEl.setAttribute('aria-invalid', String(!res.valid && !Number.isInteger(tx)));
+        return res;
+      }
+
+      function update1099KPreview() {
+        const res = getCurrent1099KEval();
+        const out = el('k-output');
+        if (!res.valid) {
+          renderResultBox(out, 'status-error', 'badge-danger', 'Invalid Input', res.error, []);
+          return;
+        }
+        const lines = [
+          'Federal test (> $20,000 AND > 200 tx): Dollars ' +
+            (res.federalDollarsMet ? 'MET' : 'not met') +
+            ' (' + formatUsdFromCents(res.grossCents) + '), Transactions ' +
+            (res.federalTxMet ? 'MET' : 'not met') +
+            ' (' + res.txCount + ').',
+        ];
+        if (res.stateOverride) {
+          const st = res.stateOverride;
+          lines.push(
+            'State override (' + st.stateName + ' — >= ' + formatUsdFromCents(st.dollarThresholdCents) +
+              (st.txMin > 0 ? ' & >= ' + st.txMin + ' tx' : ', any tx count') + '): ' +
+              (st.triggered ? 'TRIGGERED' : 'Not triggered') +
+              (st.note ? ' — ' + st.note : '')
+          );
+        } else {
+          lines.push('Optional state override not set. Some states enforce lower 1099-K thresholds (e.g., $600).');
+        }
+        lines.push(
+          res.isTpsoFiler
+            ? 'E-file counting: TPSO/platform filer checked — will count toward your 10+ e-file total if triggered.'
+            : 'E-file counting: Recipient check only — excluded from your 10+ e-file total and late-penalty estimate.'
+        );
+
+        if (res.federalTriggered) {
+          renderResultBox(out, 'status-triggered', 'badge-gold', 'Federal 1099-K Triggered', 'Exceeds both >$20,000 AND >200 federal thresholds', lines);
+        } else if (res.stateOverride && res.stateOverride.triggered) {
+          renderResultBox(out, 'status-triggered', 'badge-warn', 'State Override Triggered', 'Below federal 1099-K threshold, but meets your state override', lines);
+        } else {
+          renderResultBox(out, 'status-clear', 'badge-emerald', 'Below 1099-K Threshold', 'Does not trigger federal 1099-K reporting', lines);
+        }
+      }
+
+      function getBatchSummaryAndPenalties() {
+        const otherEl = el('other-returns');
+        const otherRaw = parseNumberInput(otherEl, true);
+        const otherValid = otherRaw === null || (Number.isInteger(otherRaw) && otherRaw >= 0);
+        otherEl.setAttribute('aria-invalid', String(!otherValid));
+        const otherCount = otherValid && otherRaw !== null ? otherRaw : 0;
+
+        const summary = evaluateFilingBatch(batch, otherCount);
+
+        const penOverrideEl = el('penalty-count-override');
+        const penRaw = parseNumberInput(penOverrideEl, true);
+        const penValid = penRaw === null || (Number.isInteger(penRaw) && penRaw >= 0);
+        penOverrideEl.setAttribute('aria-invalid', String(!penValid));
+        const penResolved = resolvePenaltyReturnCount(
+          summary.combinedTotalReturns,
+          penValid ? penRaw : null
+        );
+        const penalties = estimateLatePenalties(penResolved.count);
+
+        return { summary, penResolved, penalties };
+      }
+
+      function renderBatchAndPenalties() {
+        const { summary, penResolved, penalties } = getBatchSummaryAndPenalties();
+
+        // Render KPI cards
+        const kpiWrap = el('batch-kpis');
+        kpiWrap.textContent = '';
+
+        const batchSub = summary.recipient1099KAlerts > 0
+          ? summary.trackedItems + ' rows (' + summary.recipient1099KAlerts + ' recipient 1099-K excl.)'
+          : summary.trackedItems + ' total rows tracked';
+
+        const kpis = [
+          {
+            label: 'Filer Returns in Batch',
+            value: String(summary.triggeredInBatch),
+            sub: batchSub,
+          },
+          {
+            label: 'Combined 2026 Returns',
+            value: String(summary.combinedTotalReturns),
+            sub: summary.triggeredInBatch + ' batch + ' + summary.otherReturns + ' other',
+          },
+          {
+            label: 'IRS E-File Mandate (10+)',
+            value: summary.eFileRequired ? 'REQUIRED' : 'Paper Eligible',
+            sub: summary.eFileRequired
+              ? '10+ combined returns — must e-file'
+              : summary.returnsUntilEFile + ' more return(s) to trigger e-file',
+          },
+          {
+            label: 'Feb 1, 2027 Hard Deadline',
+            value: String(summary.feb1HardCount),
+            sub: '1099-NEC (no auto extension)',
+          },
+        ];
+
+        for (const k of kpis) {
+          const card = document.createElement('div');
+          card.className = 'kpi';
+          const lbl = document.createElement('div');
+          lbl.className = 'kpi-label';
+          lbl.textContent = k.label;
+          const val = document.createElement('div');
+          val.className = 'kpi-value';
+          val.textContent = k.value;
+          const sub = document.createElement('div');
+          sub.className = 'kpi-sub';
+          sub.textContent = k.sub;
+          card.append(lbl, val, sub);
+          kpiWrap.appendChild(card);
+        }
+
+        // Render batch rows
+        const tbody = el('batch-tbody');
+        tbody.textContent = '';
+
+        if (batch.length === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 6;
+          td.className = 'empty-state';
+          td.textContent = 'No payees added yet. Add a check above or click "Load sample batch" to test the 10+ e-file and penalty calculators.';
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+        } else {
+          for (const item of batch) {
+            const tr = document.createElement('tr');
+
+            const tdName = document.createElement('td');
+            tdName.textContent = item.label;
+
+            const tdForm = document.createElement('td');
+            tdForm.textContent = item.form + ' (' + item.box + ')';
+
+            const tdInput = document.createElement('td');
+            tdInput.textContent = item.kind === '1099k'
+              ? formatUsdFromCents(item.grossCents) + ' / ' + item.txCount + ' tx'
+              : formatUsdFromCents(item.amountCents);
+
+            const tdThresh = document.createElement('td');
+            if (item.kind === '1099k') {
+              let threshText = '>$20,000 & >200 tx';
+              if (item.stateOverride) {
+                const st = item.stateOverride;
+                const txPart = st.txMin > 0 ? ' & >= ' + st.txMin + ' tx' : ', any tx';
+                threshText += ' (+ ' + st.stateName + ': >= ' + formatUsdFromCents(st.dollarThresholdCents) + txPart + ')';
+              }
+              tdThresh.textContent = threshText;
+            } else {
+              tdThresh.textContent = formatUsdFromCents(item.thresholdCents);
+            }
+
+            const tdStatus = document.createElement('td');
+            const badge = document.createElement('span');
+            if (item.kind === '1099k' && item.triggered && !item.isTpsoFiler) {
+              badge.className = 'badge badge-warn';
+              badge.textContent = 'Recipient Alert';
+            } else {
+              badge.className = 'badge ' + (item.triggered ? 'badge-gold' : 'badge-emerald');
+              badge.textContent = item.triggered ? 'Triggered' : 'Below';
+            }
+            tdStatus.appendChild(badge);
+
+            const addMetaNote = (text) => {
+              if (!text) return;
+              const note = document.createElement('div');
+              note.className = 'result-meta';
+              note.textContent = text;
+              tdStatus.appendChild(note);
+            };
+
+            if (item.hardFeb1Deadline && item.triggered) {
+              addMetaNote('Due Feb 1, 2027 (no auto ext.)');
+            }
+            if (item.kind === '1099k') {
+              if (item.triggered && !item.isTpsoFiler) {
+                addMetaNote('Not counted in your e-file total (platform files)');
+              } else if (item.triggered && item.isTpsoFiler) {
+                addMetaNote('Counted in e-file total (TPSO filer)');
+              }
+              if (item.stateOverride && item.stateOverride.triggered && !item.federalTriggered) {
+                addMetaNote('State override only (' + item.stateOverride.stateName + ')');
+              }
+              if (item.stateOverride && item.stateOverride.note) {
+                addMetaNote('State note: ' + item.stateOverride.note);
+              }
+            }
+
+            const tdAct = document.createElement('td');
+            const rmBtn = document.createElement('button');
+            rmBtn.type = 'button';
+            rmBtn.className = 'sm ghost';
+            rmBtn.textContent = 'Remove';
+            rmBtn.addEventListener('click', () => {
+              const idx = batch.findIndex((x) => x._id === item._id);
+              if (idx !== -1) {
+                batch.splice(idx, 1);
+                renderBatchAndPenalties();
+              }
+            });
+            tdAct.appendChild(rmBtn);
+
+            tr.append(tdName, tdForm, tdInput, tdThresh, tdStatus, tdAct);
+            tbody.appendChild(tr);
+          }
+        }
+
+        // Render 2027 Late Penalty table
+        el('penalty-count-label').textContent = String(penResolved.count);
+        const penTbody = el('penalty-tbody');
+        penTbody.textContent = '';
+
+        for (const row of penalties) {
+          const tr = document.createElement('tr');
+          const c1 = document.createElement('td'); c1.textContent = row.label;
+          const c2 = document.createElement('td'); c2.textContent = row.window;
+          const c3 = document.createElement('td'); c3.textContent = formatUsd(row.rateDollars) + ' / return';
+          const c4 = document.createElement('td');
+          const strong = document.createElement('strong');
+          strong.textContent = formatUsd(row.totalDollars);
+          c4.appendChild(strong);
+          tr.append(c1, c2, c3, c4);
+          penTbody.appendChild(tr);
+        }
+      }
+
+      el('payee-form').addEventListener('input', updatePayeePreview);
+      el('payee-form').addEventListener('change', updatePayeePreview);
+      el('payee-form').addEventListener('submit', (e) => e.preventDefault());
+
+      el('btn-add-payee').addEventListener('click', () => {
+        const res = getCurrentPayeeEval();
+        if (!res.valid) return;
+        batch.push({ ...res, _id: nextId++ });
+        renderBatchAndPenalties();
+      });
+
+      el('btn-reset-payee').addEventListener('click', () => {
+        el('payee-name').value = '';
+        el('payee-category').value = 'nec_box1a';
+        el('payee-amount').value = '2400';
+        updatePayeePreview();
+      });
+
+      el('k-form').addEventListener('input', update1099KPreview);
+      el('k-form').addEventListener('change', update1099KPreview);
+      el('k-form').addEventListener('submit', (e) => e.preventDefault());
+
+      el('btn-add-k').addEventListener('click', () => {
+        const res = getCurrent1099KEval();
+        if (!res.valid) return;
+        const label = el('k-label').value.trim() || '1099-K Payment Account';
+        batch.push({ ...res, label, _id: nextId++ });
+        renderBatchAndPenalties();
+      });
+
+      el('btn-reset-k').addEventListener('click', () => {
+        el('k-label').value = '';
+        el('k-gross').value = '21500';
+        el('k-tx').value = '205';
+        el('k-state-name').value = '';
+        el('k-state-dollars').value = '';
+        el('k-state-tx').value = '';
+        el('k-state-note').value = '';
+        el('k-is-tpso').checked = false;
+        update1099KPreview();
+      });
+
+      el('other-returns').addEventListener('input', renderBatchAndPenalties);
+      el('penalty-count-override').addEventListener('input', renderBatchAndPenalties);
+
+      el('btn-load-sample').addEventListener('click', () => {
+        batch.length = 0;
+        const samples = [
+          evaluatePayee('nec_box1a', 3500, 'Video Editor Contractor'),
+          evaluatePayee('nec_box1a', 2000, 'IP Counsel (Service Fees)'),
+          evaluatePayee('nec_box1a', 2250, 'Audio Engineer Contractor'),
+          evaluatePayee('nec_box1a', 1850, 'One-Off Thumbnail Designer'),
+          evaluatePayee('misc_box1', 2400, 'Studio Rent'),
+          evaluatePayee('misc_box2', 25, 'Music Licensing Royalty'),
+          evaluatePayee('misc_box10', 750, 'Settlement Gross Proceeds (Attorney)'),
+          {
+            ...evaluate1099K(22400, 214, { enabled: false }, false),
+            label: 'Seller Payout Account (Stripe — Recipient Check)',
+          },
+        ];
+        for (const s of samples) {
+          batch.push({ ...s, _id: nextId++ });
+        }
+        // 6 triggered payer returns in batch + 4 other returns (e.g., W-2/1099-INT) = 10 combined returns (e-file REQUIRED).
+        // The recipient 1099-K check is tracked separately and excluded from the e-file count.
+        el('other-returns').value = '4';
+        el('penalty-count-override').value = '';
+        renderBatchAndPenalties();
+      });
+
+      el('btn-clear-batch').addEventListener('click', () => {
+        batch.length = 0;
+        el('other-returns').value = '0';
+        el('penalty-count-override').value = '';
+        el('copy-status').textContent = '';
+        renderBatchAndPenalties();
+      });
+
+      el('btn-copy-summary').addEventListener('click', async () => {
+        const { summary, penResolved, penalties } = getBatchSummaryAndPenalties();
+        const penScope = penResolved.isOverride
+          ? 'custom override: ' + penResolved.count + ' returns'
+          : summary.combinedTotalReturns + ' combined returns';
+        const lines = [
+          'Wealthy Minded — 2026 1099 Ops Summary (Informational Only, Not Tax Advice)',
+          'Combined 2026 Filer Returns: ' + summary.combinedTotalReturns + ' (' + summary.triggeredInBatch + ' batch + ' + summary.otherReturns + ' other' +
+            (summary.recipient1099KAlerts > 0 ? '; ' + summary.recipient1099KAlerts + ' recipient 1099-K alert(s) excluded' : '') + ')',
+          'IRS E-File Mandate (10+): ' + (summary.eFileRequired ? 'REQUIRED' : 'Paper Eligible (' + summary.returnsUntilEFile + ' remaining)'),
+          '1099-NEC Feb 1, 2027 Hard Deadline Count: ' + summary.feb1HardCount,
+          '2027 Late Penalty Exposure (' + penScope + '): ' + penalties.map((p) => '$' + p.rateDollars + '/ea = ' + formatUsd(p.totalDollars)).join(' | '),
+        ];
+        const text = lines.join('\n');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            el('copy-status').textContent = 'Copied summary to clipboard.';
+          } else {
+            el('copy-status').textContent = text;
+          }
+        } catch {
+          el('copy-status').textContent = text;
+        }
+      });
+
+      updatePayeePreview();
+      update1099KPreview();
+      renderBatchAndPenalties();
+    }
+  </script>
+</body>
+</html>
