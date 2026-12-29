@@ -11,6 +11,7 @@ How many sales cover your overhead? Can you publish four posts this week? What s
 | [Break-even sales](https://wealthyminded.co/tools/break-even) | $300 overhead, $25 price, $10 unit cost | 20 sales cover overhead. 60 leave $600. |
 | [Weekly content](https://wealthyminded.co/tools/content-planner) | 180 minutes, 30 setup, 35 creating and 15 reviewing per post | 3 posts fit. A fourth needs another 50 minutes. |
 | [Freelance quote](https://wealthyminded.co/tools/freelance-pricing) | $3,200 monthly pay plus $400 overhead, 80 billable hours | $45/hour. Six hours and $20 direct costs come to $290. |
+| [2026 1099 threshold checker](tools/1099-threshold-checker-2026/index.html) | $2,000 1099-NEC, $10 royalties, $600 attorney proceeds, >$20k & >200 1099-K, 10+ combined returns | Flags filing triggers, Feb 1, 2027 NEC deadline, mandatory e-file, and $60–$690 late penalty exposure. |
 
 ## What changes the answer?
 
